@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="墨库">
+<title>墨库 · 我的电子书库</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 登录 / 注册 -->
+<section class="view auth" id="authView">
+  <div class="auth-inner">
+    <div class="brand">
+      <div class="brand-mark">墨</div>
+      <h1>墨库</h1>
+      <p class="brand-sub">把书收进书库，把阅读留在手心</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="seg" id="authSeg">
+        <button class="seg-btn active" data-mode="login" type="button">登录</button>
+        <button class="seg-btn" data-mode="register" type="button">注册</button>
+      </div>
+      <label class="field">
+        <span>邮箱</span>
+        <input id="authEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="username">
+      </label>
+      <label class="field" id="nameField" hidden>
+        <span>昵称</span>
+        <input id="authName" type="text" placeholder="怎么称呼你" autocomplete="nickname">
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input id="authPass" type="password" placeholder="至少 6 位" autocomplete="current-password">
+      </label>
+      <button class="btn-primary" id="authSubmit" type="button">登录</button>
+      <p class="auth-note" id="authNote">第一次使用？切换到「注册」，立刻创建你的私人书库。</p>
+    </div>
+
+    <ul class="auth-features">
+      <li><b>TXT · EPUB · PDF · MOBI · AZW3</b><span>全格式导入</span></li>
+      <li><b>墨库书城</b><span>公版好书一键入架</span></li>
+      <li><b>进度自动记录</b><span>随时接着上次读</span></li>
+    </ul>
+    <p class="auth-foot">书籍与阅读进度随账号保存在本机书库，登录同一账号即可查看，并支持一键导出备份。</p>
+  </div>
+</section>
+
+<!-- 主界面 -->
+<section class="view main" id="mainView" hidden>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h2 id="pageTitle">书架</h2>
+      <span class="page-sub" id="pageSub"></span>
+    </div>
+    <div class="avatar" id="userAvatar">墨</div>
+  </header>
+
+  <main class="pages">
+    <!-- 书架 -->
+    <section class="page" id="page-shelf">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="shelfSearch" type="search" placeholder="搜索书名或作者" autocomplete="off">
+      </div>
+
+      <div class="shelf-bar">
+        <div class="shelf-stats" id="shelfStats">共 0 本</div>
+        <button class="text-btn" id="sortBtn" type="button">最近阅读</button>
+      </div>
+
+      <div class="shelf-grid" id="shelfGrid"></div>
+
+      <div class="empty" id="shelfEmpty" hidden>
+        <svg viewBox="0 0 120 100" aria-hidden="true">
+          <path d="M18 26h30c3 0 5 2 5 5v52c0-4-2-6-6-6H18z"/>
+          <path d="M102 26H72c-3 0-5 2-5 5v52c0-4 2-6 6-6h29z"/>
+          <path d="M18 26c0-4 3-7 7-7h19l4 7"/>
+          <path d="M102 26c0-4-3-7-7-7H76l-4 7"/>
+        </svg>
+        <h3>书架还空着</h3>
+        <p>从手机或电脑导入 TXT、EPUB、PDF、MOBI、AZW3，<br>或去墨库挑一本公版好书。</p>
+        <div class="empty-actions">
+          <button class="btn-primary small" id="emptyImport" type="button">导入本地书籍</button>
+          <button class="btn-ghost small" id="emptyStore" type="button">逛逛墨库</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 墨库 -->
+    <section class="page" id="page-store" hidden>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="storeSearch" type="search" placeholder="搜索墨库书名或作者" autocomplete="off">
+      </div>
+      <div class="chips" id="storeChips"></div>
+      <div class="store-list" id="storeList"></div>
+      <p class="store-note">墨库收录的公版图书均可免费下载阅读，下载后保存在你的书库中。</p>
+    </section>
+
+    <!-- 我的 -->
+    <section class="page" id="page-me" hidden>
+      <div class="me-card">
+        <div class="avatar large" id="meAvatar">墨</div>
+        <div class="me-info">
+          <b id="meName">读书人</b>
+          <span id="meEmail">-</span>
+        </div>
+      </div>
+
+      <div class="stats" id="meStats">
+        <div class="stat"><b id="statBooks">0</b><span>藏书</span></div>
+        <div class="stat"><b id="statReading">0</b><span>在读</span></div>
+        <div class="stat"><b id="statDone">0</b><span>读完</span></div>
+      </div>
+
+      <div class="menu" id="meMenu">
+        <button class="menu-item" data-action="export" type="button">
+          <span class="menu-ico">⤓</span>
+          <span class="menu-text"><b>导出备份</b><i>选择书籍导出备份或原始文件</i></span>
+          <span class="chev">›</span>
+        </button>
+        <button class="menu-item" data-action="import-backup" type="button">
+          <span class="menu-ico">⤒</span>
+          <span class="menu-text"><b>恢复备份</b><i>换手机或电脑时导入之前的书库</i></span>
+          <span class="chev">›</span>
+        </button>
+        <button class="menu-item" data-action="import-file" type="button">
+          <span class="menu-ico">＋</span>
+          <span class="menu-text"><b>导入本地书籍</b><i>支持 TXT / EPUB / PDF / MOBI / AZW3</i></span>
+          <span class="chev">›</span>
+        </button>
+        <button class="menu-item" data-action="about" type="button">
+          <span class="menu-ico">ⓘ</span>
+          <span class="menu-text"><b>关于墨库</b><i>版本 1.0 · 本地书库</i></span>
+          <span class="chev">›</span>
+        </button>
+      </div>
+
+      <button class="btn-ghost danger" id="logoutBtn" type="button">退出登录</button>
+      <p class="me-foot">数据保存在当前设备的浏览器书库中。建议定期「导出备份」，重装或换设备后可通过「恢复备份」找回全部书籍。</p>
+    </section>
+  </main>
+
+  <button class="fab" id="fabImport" type="button" aria-label="导入书籍">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-view="shelf" type="button">
+      <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>
+      <span>书架</span>
+    </button>
+    <button class="tab" data-view="store" type="button">
+      <svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2-4.2A2 2 0 0 0 16.9 3H7.1a2 2 0 0 0-1.9 1.8z"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M9 21v-6h6v6"/></svg>
+      <span>墨库</span>
+    </button>
+    <button class="tab" data-view="me" type="button">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+</section>
+
+<!-- 阅读器 -->
+<section class="reader theme-paper" id="readerView" hidden>
+  <div class="reader-top" id="readerTop">
+    <button class="icon-btn" id="readerBack" type="button" aria-label="返回">‹</button>
+    <div class="reader-meta">
+      <b id="readerTitle">书名</b>
+      <span id="readerAuthor"></span>
+    </div>
+    <button class="icon-btn slim" id="readerToc" type="button">目录</button>
+  </div>
+
+  <div class="reader-body" id="readerBody">
+    <div class="reader-loading" id="readerLoading"><span class="spinner"></span><i>正在打开…</i></div>
+  </div>
+
+  <div class="reader-foot" id="readerFoot">
+    <span class="pct" id="readerPercent">0%</span>
+    <input type="range" id="readerProgress" min="0" max="1000" value="0" step="1" aria-label="阅读进度">
+    <button class="icon-btn slim" id="readerSettings" type="button">Aa</button>
+  </div>
+</section>
+
+<!-- 底部弹层 -->
+<div class="sheet-mask" id="sheetMask" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<input type="file" id="filePicker" multiple accept=".txt,.epub,.pdf,.mobi,.azw3,.azw,application/epub+zip,application/pdf,text/plain" hidden>
+<input type="file" id="backupPicker" accept=".zip,application/zip" hidden>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/epub.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/mobi.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

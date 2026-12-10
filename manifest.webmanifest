@@ -1,0 +1,16 @@
+{
+  "name": "墨库 · 我的电子书库",
+  "short_name": "墨库",
+  "description": "移动优先的私人电子书库，支持 TXT / EPUB / PDF / MOBI / AZW3 导入与阅读。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3ea",
+  "theme_color": "#f7f3ea",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
